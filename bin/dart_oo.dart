@@ -1,4 +1,5 @@
 import 'package:dart_oo/gradebook.dart';
+import 'package:dart_oo/logger.dart';
 import 'package:dart_oo/student.dart';
 
 /// dart_oo 案例入口：步骤一先验证建模（创建、fromJson、校验 setter）
@@ -46,4 +47,21 @@ void main() {
   // 4. 五链统计链（自主实践）
   print('\n=== 集合统计链（where/map/toList/fold/reduce 组合） ===');
   print(book.statisticsChain());
+
+  // 5. mixin 与 with 顺序（步骤三）
+  print('\n=== 步骤三：Logger mixin 日志能力 ===');
+  print('GradeBook 内部已混入 Logger，日志记录：');
+  for (final line in book.logs) {
+    print('  $line');
+  }
+
+  print('\n=== with 顺序对同名方法的影响 ===');
+  final demo = OrderDemo();
+  demo.log('一条消息');
+  print('Logger.logs = ${demo.logs}（空，被覆盖）');
+  print('Audit.auditLogs = ${demo.auditLogs}');
+  print('结论：with Logger, Audit 时后混入的 Audit 覆盖同名 log()');
 }
+
+/// 演示类：Logger 与 Audit 均有 log 方法，验证覆盖顺序
+class OrderDemo with Logger, Audit {}

@@ -1,23 +1,28 @@
+import 'logger.dart';
 import 'student.dart';
 
 /// GradeBook 类 —— 课程成绩册
-/// 步骤一：建模（增删查）；步骤二在此文件追加集合链统计功能
-class GradeBook {
+/// 步骤一：建模（增删查）；步骤二集合链统计；步骤三混入 Logger 获得日志能力
+class GradeBook with Logger {
   final List<Student> _students = [];
 
   /// 添加学生：学号重复视为非法，抛 ArgumentError
   void add(Student student) {
     if (_students.any((s) => s.id == student.id)) {
+      log('拒绝添加：学号 ${student.id} 重复'); // mixin 提供的日志能力
       throw ArgumentError('学号 ${student.id} 已存在，不能重复添加');
     }
     _students.add(student);
+    log('添加学生 ${student.name}（${student.id}，${student.score}分）');
   }
 
   /// 按学号删除，返回是否删除成功
   bool removeById(String id) {
     final before = _students.length;
     _students.removeWhere((s) => s.id == id);
-    return _students.length < before;
+    final removed = _students.length < before;
+    log(removed ? '删除学号 $id 成功' : '删除失败：学号 $id 不存在');
+    return removed;
   }
 
   /// 按学号查找，找不到返回 null（体现 Dart 可空类型）
