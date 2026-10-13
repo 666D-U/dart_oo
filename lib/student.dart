@@ -69,5 +69,5 @@ class Student {
   Map<String, dynamic> toJson() => {'id': _id, 'name': _name, 'score': _score};
 
   @override
-  String toString() => 'Student($_id, $_name, $_score分, 等级${grade})';
+  String toString() => 'Student($_id, $_name, $_score分, 等级$grade)';
 }

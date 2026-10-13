@@ -13,6 +13,12 @@
 
 include: package:lints/recommended.yaml
 
+linter:
+  rules:
+    # 私有字段无法以 initializing formal 用作命名参数（this._id 对库外不可见），
+    # Student 的命名参数 + 私有字段封装设计必须走初始化列表，故关闭该规则
+    prefer_initializing_formals: false
+
 # Uncomment the following section to specify additional rules.
 
 # linter:

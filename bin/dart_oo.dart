@@ -28,4 +28,22 @@ void main() {
   print('尝试越界后分数仍为：${s1.score}');
   s1.score = 95; // 合法修改
   print('合法修改后：$s1');
+
+  // 3. 集合链统计
+  print('\n=== 步骤二：集合链统计 ===');
+  print('平均分：${book.average.toStringAsFixed(2)}');
+  print('最高分学生：${book.maxBy((s) => s.score)}');
+  print('及格人数：${book.countPassed()}（阈值默认60）');
+  print('90分以上人数：${book.countPassed(threshold: 90)}');
+
+  final groups = book.groupByGrade();
+  print('按等级分组：');
+  for (final entry in groups.entries) {
+    final names = entry.value.map((s) => s.name).join('、');
+    print('  等级 ${entry.key}（${entry.value.length}人）：$names');
+  }
+
+  // 4. 五链统计链（自主实践）
+  print('\n=== 集合统计链（where/map/toList/fold/reduce 组合） ===');
+  print(book.statisticsChain());
 }
